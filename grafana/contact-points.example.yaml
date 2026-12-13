@@ -1,0 +1,12 @@
+apiVersion: 1
+contactPoints:
+- orgId: 1
+  name: Security Alerts Discord
+  receivers:
+  - uid: cg75lncad7fnle
+    type: discord
+    settings:
+      url: REPLACE_WITH_DISCORD_WEBHOOK_URL
+      use_discord_username: false
+      use_embed_description: false
+    disableResolveMessage: false

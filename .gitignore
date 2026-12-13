@@ -1,0 +1,48 @@
+# Private backups and raw data
+*.tar.gz
+*.tgz
+*.zip
+*.pcap
+*.pcapng
+*.log
+eve.json
+*.db
+*.sqlite*
+backups/
+volumes/
+
+# Credentials and local-only files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+contact-points.yaml
+contact-points.local.yaml
+*.bak
+
+# VM files
+*.vmdk
+*.vmem
+*.vmsn
+*.vmx
+*.nvram
+
+# Local editor files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw vendor rule downloads and original evidence
+suricata.rules
+*.pfx
+*.p12
+*.vmsd
+*.vbox
+*.iso
+
+# Microsoft Office temporary files
+~$*
+~WRL*.tmp

@@ -1,0 +1,33 @@
+loki.source.file "suricata" {
+  targets = [{
+    __path__ = "/var/log/suricata/eve.json",
+    job      = "suricata",
+    host     = "security-gateway",
+  }]
+
+  forward_to = [loki.process.suricata.receiver]
+  tail_from_end = false
+}
+
+loki.process "suricata" {
+  stage.json {
+    expressions = {
+      timestamp = "timestamp",
+    }
+    drop_malformed = true
+  }
+
+  stage.timestamp {
+    source = "timestamp"
+    format = "2006-01-02T15:04:05.999999-0700"
+    action_on_failure = "skip"
+  }
+
+  forward_to = [loki.write.monitoring.receiver]
+}
+
+loki.write "monitoring" {
+  endpoint {
+    url = "http://192.168.20.20:3100/loki/api/v1/push"
+  }
+}
